@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}कार्यालय व्यवस्थापन: अडियो नोट्स{% endblock %}</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6476; --line:#e3e6ec; --bg:#f7f8fa; --accent:#b4232c; --card:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Noto Sans Devanagari","Nirmala UI","Mangal",system-ui,sans-serif;
+         color:var(--ink); background:var(--bg); line-height:1.75; }
+  header { background:var(--card); border-bottom:1px solid var(--line); }
+  .wrap { max-width:900px; margin:0 auto; padding:0 20px; }
+  header .wrap { display:flex; gap:20px; align-items:center; height:60px; }
+  header a { color:var(--ink); text-decoration:none; font-weight:600; }
+  header nav { margin-left:auto; display:flex; gap:18px; }
+  header nav a { font-weight:500; color:var(--muted); }
+  main { padding:28px 0 60px; }
+  h1 { font-size:1.7rem; margin:0 0 6px; } h2 { font-size:1.25rem; margin:28px 0 10px; }
+  h3 { font-size:1.05rem; margin:22px 0 6px; color:var(--accent); }
+  .muted { color:var(--muted); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:12px 0; }
+  audio { width:100%; margin-top:6px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+  .label { font-size:.85rem; color:var(--muted); font-weight:600; }
+  a { color:var(--accent); }
+  table { width:100%; border-collapse:collapse; background:var(--card); }
+  th, td { border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { font-size:.85rem; color:var(--muted); }
+  pre { background:#0f1420; color:#e6e9ef; padding:16px; border-radius:10px; overflow:auto;
+        font-family:"Cascadia Code",Consolas,"Noto Sans Devanagari",monospace; font-size:.9rem; line-height:1.6; max-height:600px; }
+  .missing { color:var(--muted); font-style:italic; font-size:.9rem; }
+  .btn { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:8px; background:var(--card);
+         text-decoration:none; color:var(--ink); }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="{% url 'index' %}">कार्यालय व्यवस्थापन</a>
+  <nav><a href="{% url 'index' %}">खण्डहरू</a><a href="{% url 'glossary' %}">शब्दार्थ (code)</a></nav>
+</div></header>
+<main><div class="wrap">{% block content %}{% endblock %}</div></main>
+</body>
+</html>

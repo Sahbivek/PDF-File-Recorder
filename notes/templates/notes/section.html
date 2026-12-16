@@ -1,0 +1,33 @@
+{% extends "notes/base.html" %}
+{% block title %}{{ s.title }}{% endblock %}
+{% block content %}
+<p class="muted">खण्ड {{ s.num }} · पृष्ठ {{ s.pages }}</p>
+<h1>{{ s.title }}</h1>
+<p><strong>{{ s.question }}</strong></p>
+
+<div class="grid">
+  <div class="card"><div class="label">सिधा पढाइ</div>{% if s.reading %}<audio controls src="{{ s.reading }}"></audio>{% else %}<div class="missing">छैन</div>{% endif %}</div>
+  <div class="card"><div class="label">शब्दार्थसहित</div>{% if s.explained %}<audio controls src="{{ s.explained }}"></audio>{% else %}<div class="missing">छैन</div>{% endif %}</div>
+</div>
+
+<div class="card">
+{% for kind, text in blocks %}
+  {% if kind == "h" %}<h3>{{ text }}</h3>
+  {% elif kind == "li" %}<div>• {{ text }}</div>
+  {% else %}<p>{{ text }}</p>{% endif %}
+{% endfor %}
+</div>
+
+{% if terms %}
+<h2>यस खण्डका शब्दार्थ ({{ terms|length }})</h2>
+<table>
+  <tr><th>शब्द</th><th>अर्थ</th><th>English</th></tr>
+  {% for g in terms %}<tr><td><strong>{{ g.word }}</strong></td><td>{{ g.meaning }}</td><td class="muted">{{ g.english }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+
+<p style="margin-top:24px; display:flex; justify-content:space-between;">
+  {% if prev %}<a class="btn" href="{% url 'section' prev.slug %}">← {{ prev.title }}</a>{% else %}<span></span>{% endif %}
+  {% if next %}<a class="btn" href="{% url 'section' next.slug %}">{{ next.title }} →</a>{% endif %}
+</p>
+{% endblock %}

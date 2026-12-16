@@ -1,0 +1,27 @@
+{% extends "notes/base.html" %}
+{% block content %}
+<h1>कार्यालय व्यवस्थापन: अडियो नोट्स</h1>
+<p class="muted">हस्तलिखित नोट्स (२० पृष्ठ) को अडियो संस्करण। एउटा सिधा पढाइ, एउटा प्रत्येक शब्दको अर्थसहित, र {{ term_count }} शब्दको शब्दार्थ संग्रह।</p>
+
+<div class="grid">
+  <div class="card"><div class="label">१. पूरा नोट्स: सिधा पढाइ</div>
+    {% if full %}<audio controls preload="none" src="{{ full }}"></audio>{% else %}<div class="missing">अडियो बनाइएको छैन: python manage.py build_audio</div>{% endif %}</div>
+  <div class="card"><div class="label">२. पूरा नोट्स: शब्दार्थसहित</div>
+    {% if explained %}<audio controls preload="none" src="{{ explained }}"></audio>{% else %}<div class="missing">अडियो बनाइएको छैन</div>{% endif %}</div>
+  <div class="card"><div class="label">३. सम्पूर्ण शब्दार्थ संग्रह</div>
+    {% if glossary_audio %}<audio controls preload="none" src="{{ glossary_audio }}"></audio>{% else %}<div class="missing">अडियो बनाइएको छैन</div>{% endif %}
+    <a href="{% url 'glossary' %}">code ढाँचामा हेर्नुहोस् →</a></div>
+</div>
+
+<h2>खण्डहरू</h2>
+{% for s in sections %}
+<div class="card">
+  <a href="{% url 'section' s.slug %}"><strong>{{ s.num }}. {{ s.title }}</strong></a>
+  <span class="muted"> · पृष्ठ {{ s.pages }}</span>
+  <div class="grid">
+    <div><div class="label">सिधा पढाइ</div>{% if s.reading %}<audio controls preload="none" src="{{ s.reading }}"></audio>{% else %}<div class="missing">छैन</div>{% endif %}</div>
+    <div><div class="label">शब्दार्थसहित</div>{% if s.explained %}<audio controls preload="none" src="{{ s.explained }}"></audio>{% else %}<div class="missing">छैन</div>{% endif %}</div>
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

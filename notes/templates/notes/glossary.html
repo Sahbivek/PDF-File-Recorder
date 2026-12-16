@@ -1,0 +1,17 @@
+{% extends "notes/base.html" %}
+{% block title %}शब्दार्थ संग्रह{% endblock %}
+{% block content %}
+<h1>सम्पूर्ण शब्दार्थ संग्रह</h1>
+<p class="muted">नोट्समा प्रयोग भएका {{ glossary|length }} मुख्य शब्द र तिनको अर्थ, code ढाँचामा।
+  <a class="btn" href="{% url 'glossary_json' %}">glossary.json डाउनलोड</a></p>
+{% if glossary_audio %}<div class="card"><div class="label">शब्दार्थ अडियो</div><audio controls src="{{ glossary_audio }}"></audio></div>{% endif %}
+
+<h2>Code</h2>
+<pre><code>{{ code }}</code></pre>
+
+<h2>तालिका</h2>
+<table>
+  <tr><th>#</th><th>शब्द</th><th>अर्थ</th><th>English</th></tr>
+  {% for g in glossary %}<tr><td class="muted">{{ forloop.counter }}</td><td><strong>{{ g.word }}</strong></td><td>{{ g.meaning }}</td><td class="muted">{{ g.english }}</td></tr>{% endfor %}
+</table>
+{% endblock %}
