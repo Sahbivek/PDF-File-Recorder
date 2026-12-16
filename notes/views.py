@@ -13,7 +13,7 @@ from .glossary import GLOSSARY
 def _audio(rel):
     """MEDIA URL of an audio file if it has been generated, else None."""
     path = Path(settings.MEDIA_ROOT) / "audio" / rel
-    return settings.MEDIA_URL + "audio/" + rel if path.exists() else None
+    return settings.AUDIO_URL + "audio/" + rel if path.exists() else None
 
 
 def _with_audio(i, s):
